@@ -1,0 +1,77 @@
+#canvas {
+   border: 1px solid #000000;
+   background-image: url('background.jpg');
+   background-size: cover;
+}
+
+body {
+   background-color: #000000;
+   color: #ffffff;       /* make normal text white so it's still readable */
+   margin: 0;
+   justify-content: center;
+   align-items: center;
+   display: flex;
+   flex-direction: column;
+}
+
+#slider {
+   display: inline-block;
+   padding: 10px;
+   border: 1px solid #0109ff6f;
+   border-radius: 5px;
+   background-color: #2daeee99;
+   cursor: grab;
+   user-select: none;
+   font-family: "Bricolage Grotesque", "Avenir Next", sans-serif;
+}
+#slider:hover {
+   cursor: grab;
+   background-color: #2963cfa7;
+}
+
+#angle {
+   cursor: grab;
+}
+#angle:active {
+   cursor: grabbing;
+}
+#canvas {
+   border: 1px solid #000000;
+   background-color: #ffffff;
+}
+#play {
+   display: inline-block;
+   padding: 10px;
+   border: 1px solid #037b455f;
+   border-radius: 5px;
+   background-color: #10c4af;
+   user-select: none;
+   font-family: "Bricolage Grotesque", "Avenir Next", sans-serif;
+}
+#play.running {
+   border: 1px solid #0f007f55;
+   background-color: #494be6a2;
+}
+
+#play.over {
+   border: 1px solid #ab0404cf;
+   background-color: #ff000099;
+   padding-top: 0;                  /* the arrow already sits on the centre line: no nudge */
+}
+
+#out{
+   white-space: pre;
+}
+
+#play, #stop {
+   box-sizing: border-box;          /* width/height include padding and border: the box never grows */
+   width: 100px;
+   height: 60px;
+   padding: 8px 0 0 0;              /* nudge the symbols down: this font draws them above its centre line */
+   display: inline-flex;            /* centre the symbol exactly, whatever font it comes from */
+   align-items: center;
+   justify-content: center;
+   font-family: "Apple Symbols", "Segoe UI Symbol", sans-serif;   /* one font that has all three symbols */
+   font-size: 40px;
+   line-height: 1;
+}
