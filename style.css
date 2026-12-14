@@ -6,7 +6,7 @@
 
 body {
    background-color: #000000;
-   color: #ffffff;       /* make normal text white so it's still readable */
+   color: #ffffff;      
    margin: 0;
    justify-content: center;
    align-items: center;
@@ -56,22 +56,21 @@ body {
 #play.over {
    border: 1px solid #ab0404cf;
    background-color: #ff000099;
-   padding-top: 0;                  /* the arrow already sits on the centre line: no nudge */
-}
+   padding-top: 0;                 
 
 #out{
    white-space: pre;
 }
 
 #play, #stop {
-   box-sizing: border-box;          /* width/height include padding and border: the box never grows */
+   box-sizing: border-box;          
    width: 100px;
    height: 60px;
-   padding: 8px 0 0 0;              /* nudge the symbols down: this font draws them above its centre line */
-   display: inline-flex;            /* centre the symbol exactly, whatever font it comes from */
+   padding: 8px 0 0 0;             
+   display: inline-flex;           
    align-items: center;
    justify-content: center;
-   font-family: "Apple Symbols", "Segoe UI Symbol", sans-serif;   /* one font that has all three symbols */
+   font-family: "Apple Symbols", "Segoe UI Symbol", sans-serif;  
    font-size: 40px;
    line-height: 1;
 }
