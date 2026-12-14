@@ -3,7 +3,7 @@ const ctx = canvas.getContext('2d');
 const angle = document.getElementById('angle');
 const out = document.getElementById('out');
 
-document.fonts.load('800 64px "Bricolage Grotesque"');   // canvas text alone doesn't trigger the font download
+document.fonts.load('800 64px "Bricolage Grotesque"');  
 document.fonts.load('500 30px "Bricolage Grotesque"');
 
 const catJumpImg = new Image();
@@ -69,9 +69,9 @@ class Cat{
     static jump_height = 0.7 * Screen.height;
     static v_jump = Math.sqrt(2 * Cat.g * Cat.jump_height);
 
-    static x = 0.2 * Screen.width;   // the cat never moves sideways
+    static x = 0.2 * Screen.width;   
 
-    static height = 0.1;               // drawn height of both pictures
+    static height = 0.1;             
     static width = Cat.height * 1.5;
 
     constructor(stepPerPose = 3){
@@ -113,7 +113,6 @@ class Cat{
     }
 
     draw(){
-        // both pictures are drawn at exactly the same size, set by the standing cat's proportions
         drawCorrectImg(this.picture, Cat.x, this.y, Cat.width, Cat.height);
     }
 }
@@ -127,7 +126,7 @@ class Pillar{
         this.x = x;   
         this.h = h;
         this.w = w;
-        this.picture = picture;             // the only thing that changes: it slides left
+        this.picture = picture;         
     }
 
     step(dt){
@@ -254,7 +253,7 @@ class Game{
         ctx.font = '600 28px "Bricolage Grotesque", "Avenir Next", sans-serif';
         ctx.textBaseline = 'top';
         ctx.fillStyle = '#ffe7b8';
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';   // soft shadow instead of an outline
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
         ctx.shadowBlur = 14;
         ctx.shadowOffsetY = 3;
 
@@ -265,7 +264,7 @@ class Game{
 
     beginDraw(){
         ctx.save();
-        ctx.setTransform(1, 0, 0, 1, 0, 0);          // pixels, y down: text the right way up
+        ctx.setTransform(1, 0, 0, 1, 0, 0);       
 
         // dim the scene behind the text
         ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
@@ -277,7 +276,7 @@ class Game{
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.strokeStyle = 'black';
-        ctx.lineJoin = 'round';                                      // rounded outline corners
+        ctx.lineJoin = 'round';                                   
 
         // headline: red letters on a thick black outline
         ctx.letterSpacing = '2px';
@@ -316,9 +315,8 @@ class Game{
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.strokeStyle = 'black';
-        ctx.lineJoin = 'round';                                      // rounded outline corners
+        ctx.lineJoin = 'round';                                     
 
-        // It's over.  red letters on a thick black outline
         ctx.letterSpacing = '2px';
         ctx.font = '800 92px "Bricolage Grotesque", "Avenir Next", sans-serif';
         ctx.lineWidth = 12;
@@ -326,8 +324,8 @@ class Game{
         ctx.fillStyle = '#e3151a';
         ctx.fillText('IT\'S OVER.', centerX, centerY - 45);
 
-        // Score
-        ctx.letterSpacing = '6px';                                   // wide tracking for the small line
+
+        ctx.letterSpacing = '6px';                                   
         ctx.font = '600 30px "Bricolage Grotesque", "Avenir Next", sans-serif';
         ctx.lineWidth = 7;
         ctx.strokeText('FINAL SCORE  ' + this.score, centerX, centerY + 50);
